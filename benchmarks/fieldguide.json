@@ -1,0 +1,66 @@
+{
+  "knowledgeBase": "DevMind field guide",
+  "strategies": [
+    "VECTOR",
+    "KEYWORD",
+    "HYBRID"
+  ],
+  "cases": [
+    {
+      "question": "When does the coordinator release a runner's partition?",
+      "relevantDocuments": [
+        "lease-renewal.md"
+      ],
+      "evidence": "three missed heartbeats"
+    },
+    {
+      "question": "What must happen before a worker writes its checkpoint?",
+      "relevantDocuments": [
+        "checkpoint-journal.md"
+      ],
+      "evidence": "sink acknowledges the output batch"
+    },
+    {
+      "question": "Where does Quartz send records arriving after the grace window?",
+      "relevantDocuments": [
+        "merge-window.md"
+      ],
+      "evidence": "correction queue"
+    },
+    {
+      "question": "How does Cedar respond to a manifest digest mismatch?",
+      "relevantDocuments": [
+        "snapshot-restore.md"
+      ],
+      "evidence": "quarantines the snapshot"
+    },
+    {
+      "question": "How many concurrent segment reads may Larch issue across its threads?",
+      "relevantDocuments": [
+        "reader-budget.md"
+      ],
+      "evidence": "24 outstanding segment reads"
+    },
+    {
+      "question": "Which compatibility checks does Flint require for schema promotion?",
+      "relevantDocuments": [
+        "schema-promotion.md"
+      ],
+      "evidence": "old readers and one for old writers"
+    },
+    {
+      "question": "What does Moss do if retention discards the next revision?",
+      "relevantDocuments": [
+        "watcher-reconnect.md"
+      ],
+      "evidence": "fetches a full snapshot"
+    },
+    {
+      "question": "When can new Saffron readers follow the destination pointer?",
+      "relevantDocuments": [
+        "bucket-drain.md"
+      ],
+      "evidence": "destination acknowledges receipt of every segment"
+    }
+  ]
+}

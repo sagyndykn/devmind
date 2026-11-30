@@ -1,0 +1,41 @@
+spring:
+  application.name: devmind
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/devmind}
+    username: ${POSTGRES_USER:devmind}
+    password: ${POSTGRES_PASSWORD:devmind-local}
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+    properties.hibernate.jdbc.time_zone: UTC
+  servlet.multipart:
+    max-file-size: 20MB
+    max-request-size: 21MB
+  mvc.problemdetails.enabled: true
+  mvc.async.request-timeout: ${STREAM_HTTP_TIMEOUT:135s}
+  data.redis:
+    host: ${REDIS_HOST:localhost}
+    timeout: 500ms
+    connect-timeout: 500ms
+  ai.ollama:
+    base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+    chat.options:
+      model: ${CHAT_MODEL:qwen3:4b}
+      temperature: ${TEMPERATURE:0.1}
+      num-ctx: ${CONTEXT_WINDOW:8192}
+      num-predict: ${MAX_GENERATED_TOKENS:1024}
+    embedding.options.model: ${EMBEDDING_MODEL:qwen3-embedding:0.6b}
+  ai.retry.max-attempts: 1
+  http.client:
+    connect-timeout: 5s
+    read-timeout: ${REQUEST_TIMEOUT:120s}
+server:
+  address: ${BIND_ADDRESS:127.0.0.1}
+  error.include-message: never
+management:
+  endpoints.web.exposure.include: health,info,metrics
+  endpoint.health.show-details: always
+  info.env.enabled: true
+info.app.name: DevMind
+logging.structured.format.console: logstash
+logging.level.org.springframework.ai.retry: "OFF"
